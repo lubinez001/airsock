@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirSock CRM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%230b7d8f'/%3E%3Cpath d='M6 15c3-6 6-9 9-9s6 3 9 9c-3 6-6 9-9 9s-6-3-9-9z' stroke='%23ffffff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='15' r='2.6' fill='%23f39c12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="app-shell" id="appShell" data-app-root>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect width="30" height="30" rx="8" fill="#0b7d8f"/>
+        <path d="M6 15c3-6 6-9 9-9s6 3 9 9c-3 6-6 9-9 9s-6-3-9-9z" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.6" fill="#f39c12"/>
+      </svg>
+      <span class="sidebar-brand-name">AirSock CRM</span>
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main menu">
+      <ul id="navList">
+        <li>
+          <a href="#dashboard" class="nav-link active" data-page="dashboard" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span class="nav-label">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#leads" class="nav-link" data-page="leads">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M4 20c0-3.3 2.7-6 6-6"/><path d="M14 14c3.3 0 6 2.7 6 6"/><circle cx="7" cy="7" r="2.5"/></svg>
+            <span class="nav-label">Leads</span>
+          </a>
+        </li>
+        <li>
+          <a href="#customers" class="nav-link" data-page="customers">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 20v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span class="nav-label">Customers</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="nav-link" data-page="projects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7c3-4 6-4 9 0s6 4 9 0"/><path d="M3 15c3-4 6-4 9 0s6 4 9 0"/></svg>
+            <span class="nav-label">Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#quotes" class="nav-link" data-page="quotes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h8l4 4v14a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+            <span class="nav-label">Quotes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#inventory" class="nav-link" data-page="inventory">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+            <span class="nav-label">Inventory</span>
+          </a>
+        </li>
+        <li>
+          <a href="#schedule" class="nav-link" data-page="schedule">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <span class="nav-label">Schedule</span>
+          </a>
+        </li>
+
+        <li class="nav-section-label">Organization</li>
+        <li>
+          <a href="#team" class="nav-link" data-page="team">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span class="nav-label">Team</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="nav-link" data-page="settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            <span class="nav-label">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="sidebar-footer-text">AirSock CRM · local data</span>
+    </div>
+  </aside>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header">
+    <button class="header-hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <div class="header-brand-mobile">
+      <svg width="22" height="22" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect width="30" height="30" rx="8" fill="#0b7d8f"/>
+        <path d="M6 15c3-6 6-9 9-9s6 3 9 9c-3 6-6 9-9 9s-6-3-9-9z" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.6" fill="#f39c12"/>
+      </svg>
+      AirSock
+    </div>
+
+    <div class="header-search">
+      <label for="globalSearch" class="visually-hidden">Search customers, projects, quotes</label>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="globalSearch" placeholder="Search projects, clients, quote #…" data-role="global-search" autocomplete="off">
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-accent" id="newQuoteBtn" data-action="open-quote-modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="header-new-quote-label">New Quote</span>
+      </button>
+
+      <div class="avatar-menu">
+        <button class="btn-icon" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-controls="notifDropdown" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span class="notif-dot" id="notifDot" aria-hidden="true" hidden></span>
+        </button>
+        <div class="dropdown-menu notif-dropdown" id="notifDropdown" role="menu" aria-label="Notifications"></div>
+      </div>
+
+      <div class="avatar-menu">
+        <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avatarDropdown">
+          <span class="avatar-circle" aria-hidden="true">RM</span>
+          <span class="avatar-name">Rita Mwangi</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown-menu" id="avatarDropdown" role="menu">
+          <a href="#settings" role="menuitem" data-page="settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6"/></svg>
+            Account settings
+          </a>
+          <a href="#team" role="menuitem" data-page="team">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>
+            My profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ MAIN ============================ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ============================ DASHBOARD ============================ -->
+    <section class="page active" id="page-dashboard" data-page-panel="dashboard" aria-labelledby="dashboard-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Overview</div>
+          <h1 class="page-title" id="dashboard-heading">Good day, Rita</h1>
+          <p class="page-subtitle" id="dashboardDateLabel">Here's what's moving across your projects today</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="open-quote-modal">+ Create Quote</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="section-block">
+            <h2 class="section-title">Active Projects</h2>
+            <div class="project-list" id="dashProjectList"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Recent Quotes</h2>
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Recent quotes with client, value, status, due date and actions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Quote #</th>
+                    <th scope="col">Client</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Due</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="dashQuotesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-block">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="quick-actions">
+              <button class="quick-action-btn" data-action="open-quote-modal">
+                <span class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M12 5v14M5 12h14"/></svg></span>
+                <span class="quick-action-text"><strong>Create Quote</strong><span>Start a new fabric duct quote</span></span>
+              </button>
+              <button class="quick-action-btn" data-action="quick-schedule-visit">
+                <span class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+                <span class="quick-action-text"><strong>Schedule Site Visit</strong><span>Book a measurement or install slot</span></span>
+              </button>
+              <button class="quick-action-btn" data-action="quick-add-inventory">
+                <span class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span class="quick-action-text"><strong>Add Inventory</strong><span>Log new fabric or hardware stock</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Inventory Snapshot</h2>
+            <div class="project-list" id="dashInventorySnapshot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ LEADS ============================ -->
+    <section class="page" id="page-leads" data-page-panel="leads" aria-labelledby="leads-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Pipeline</div>
+          <h1 class="page-title" id="leads-heading">Leads</h1>
+          <p class="page-subtitle" id="leadsSubtitle"></p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="add-lead">+ Add Lead</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="Filter leads">
+        <label class="visually-hidden" for="leadSearch">Search leads</label>
+        <input class="filter-input" type="search" id="leadSearch" placeholder="Search by client name or contact…">
+        <label for="leadStage">Stage
+          <select class="filter-select" id="leadStage">
+            <option value="">All stages</option>
+            <option>New</option>
+            <option>Qualifying</option>
+            <option>Site Visit</option>
+            <option>Quoted</option>
+          </select>
+        </label>
+        <label for="leadSource">Source
+          <select class="filter-select" id="leadSource">
+            <option value="">All sources</option>
+            <option>Referral</option>
+            <option>Website</option>
+            <option>Trade Show</option>
+            <option>Cold Outreach</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap leads-table">
+        <table id="leadsTable">
+          <caption class="visually-hidden">Leads list with client, contact, source, stage and last contact date</caption>
+          <thead>
+            <tr>
+              <th scope="col">Client</th>
+              <th scope="col">Contact</th>
+              <th scope="col">Source</th>
+              <th scope="col">Stage</th>
+              <th scope="col">Last Contact</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="lead-cards" id="leadsCards"></div>
+    </section>
+
+    <!-- ============================ CUSTOMERS ============================ -->
+    <section class="page" id="page-customers" data-page-panel="customers" aria-labelledby="customers-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Accounts</div>
+          <h1 class="page-title" id="customers-heading">Customers</h1>
+          <p class="page-subtitle" id="customersSubtitle"></p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="add-customer">+ Add Customer</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="Filter customers">
+        <label class="visually-hidden" for="customerSearch">Search customers</label>
+        <input class="filter-input" type="search" id="customerSearch" placeholder="Search by customer name…">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Customer accounts with contact, projects and account value</caption>
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Contact</th>
+              <th scope="col">Active Projects</th>
+              <th scope="col">Lifetime Value</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="customersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================ PROJECTS ============================ -->
+    <section class="page" id="page-projects" data-page-panel="projects" aria-labelledby="projects-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Delivery</div>
+          <h1 class="page-title" id="projects-heading">Projects</h1>
+          <p class="page-subtitle" id="projectsSubtitle"></p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="add-project">+ New Project</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <label for="projectStatus">Status
+          <select class="filter-select" id="projectStatus">
+            <option value="">All statuses</option>
+            <option value="design">Design</option>
+            <option value="fabrication">Fabrication</option>
+            <option value="scheduled">Site survey scheduled</option>
+            <option value="installation">Installation</option>
+            <option value="complete">Complete</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="project-list" id="projectsList"></div>
+    </section>
+
+    <!-- ============================ QUOTES ============================ -->
+    <section class="page" id="page-quotes" data-page-panel="quotes" aria-labelledby="quotes-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Sales</div>
+          <h1 class="page-title" id="quotes-heading">Quotes</h1>
+          <p class="page-subtitle" id="quotesSubtitle"></p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="open-quote-modal">+ Create Quote</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <label class="visually-hidden" for="quoteSearch">Search quotes</label>
+        <input class="filter-input" type="search" id="quoteSearch" placeholder="Search by quote # or client…">
+        <label for="quoteStatus">Status
+          <select class="filter-select" id="quoteStatus">
+            <option value="">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="pending">Pending</option>
+            <option value="won">Won</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Full quotes list</caption>
+          <thead>
+            <tr>
+              <th scope="col">Quote #</th>
+              <th scope="col">Client</th>
+              <th scope="col">Value</th>
+              <th scope="col">Status</th>
+              <th scope="col">Due</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="quotesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================ INVENTORY ============================ -->
+    <section class="page" id="page-inventory" data-page-panel="inventory" aria-labelledby="inventory-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Materials</div>
+          <h1 class="page-title" id="inventory-heading">Inventory</h1>
+          <p class="page-subtitle" id="inventorySubtitle"></p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="add-inventory">+ Add Inventory</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <label for="invMaterial">Material
+          <select class="filter-select" id="invMaterial">
+            <option value="">All materials</option>
+          </select>
+        </label>
+        <label style="flex-direction:row; align-items:center; gap:6px;">
+          <input type="checkbox" id="invLowStockOnly">
+          Low stock only
+        </label>
+      </div>
+
+      <div class="inventory-grid" id="inventoryGrid"></div>
+    </section>
+
+    <!-- ============================ SCHEDULE ============================ -->
+    <section class="page" id="page-schedule" data-page-panel="schedule" aria-labelledby="schedule-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Field Operations</div>
+          <h1 class="page-title" id="schedule-heading">Schedule</h1>
+          <p class="page-subtitle" id="scheduleSubtitle"></p>
+        </div>
+        <div class="page-header-actions schedule-nav">
+          <button class="btn btn-ghost btn-sm" id="schedPrevWeek" aria-label="Previous week">&larr; Prev</button>
+          <button class="btn btn-ghost btn-sm" id="schedThisWeek">This week</button>
+          <button class="btn btn-ghost btn-sm" id="schedNextWeek" aria-label="Next week">Next &rarr;</button>
+          <button class="btn btn-primary" data-action="add-schedule">+ Book Site Visit</button>
+        </div>
+      </div>
+
+      <div class="schedule-week" id="scheduleGrid"></div>
+    </section>
+
+    <!-- ============================ TEAM ============================ -->
+    <section class="page" id="page-team" data-page-panel="team" aria-labelledby="team-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Organization</div>
+          <h1 class="page-title" id="team-heading">Team</h1>
+          <p class="page-subtitle" id="teamSubtitle"></p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" data-action="add-team">+ Invite Member</button>
+        </div>
+      </div>
+
+      <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- ============================ SETTINGS ============================ -->
+    <section class="page" id="page-settings" data-page-panel="settings" aria-labelledby="settings-heading">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Configuration</div>
+          <h1 class="page-title" id="settings-heading">Settings</h1>
+          <p class="page-subtitle">Company profile and brand appearance</p>
+        </div>
+      </div>
+
+      <form class="settings-form card" style="padding: var(--sp-6)" id="settingsForm">
+        <div class="field field-full">
+          <label for="companyName">Company name</label>
+          <input type="text" id="companyName">
+        </div>
+        <div class="field field-full">
+          <label for="companyAddress">Company address</label>
+          <input type="text" id="companyAddress">
+        </div>
+        <div class="field">
+          <label for="companyPhone">Phone</label>
+          <input type="tel" id="companyPhone">
+        </div>
+        <div class="field">
+          <label for="companyEmail">Email</label>
+          <input type="email" id="companyEmail">
+        </div>
+        <div class="field field-full">
+          <label id="brandColorLabel">Brand accent color</label>
+          <div class="swatch-picker" id="brandSwatchPicker" role="radiogroup" aria-labelledby="brandColorLabel">
+            <button type="button" class="sw" data-color="#0b7d8f" style="background:#0b7d8f" role="radio" aria-checked="false" aria-label="Deep teal"></button>
+            <button type="button" class="sw" data-color="#f39c12" style="background:#f39c12" role="radio" aria-checked="false" aria-label="Safety orange"></button>
+            <button type="button" class="sw" data-color="#1f9d55" style="background:#1f9d55" role="radio" aria-checked="false" aria-label="Green"></button>
+            <button type="button" class="sw" data-color="#5450c7" style="background:#5450c7" role="radio" aria-checked="false" aria-label="Indigo"></button>
+          </div>
+        </div>
+        <div class="field field-full">
+          <button class="btn btn-primary" type="submit" style="width:fit-content">Save changes</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================================================================
+     STYLE GUIDE DRAWER
+     ================================================================ -->
+<button class="btn btn-ghost styleguide-toggle" id="styleguideToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="styleguideDrawer">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.9-9-11-9z"/></svg>
+  Style Guide
+</button>
+<div class="styleguide-scrim" id="styleguideScrim"></div>
+<aside class="styleguide-drawer" id="styleguideDrawer" role="dialog" aria-modal="true" aria-labelledby="styleguideTitle">
+  <div class="styleguide-header">
+    <h2 id="styleguideTitle" style="font-size:var(--fs-lg)">Style Guide</h2>
+    <button class="btn-icon" id="styleguideClose" aria-label="Close style guide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="styleguide-body">
+    <div class="sg-block">
+      <h3>Color</h3>
+      <div class="sg-colors">
+        <div class="sg-color-item"><div class="sg-color-swatch" style="background:#0b7d8f"></div><div class="sg-color-meta"><div class="name">Primary</div><div class="hex">#0b7d8f</div></div></div>
+        <div class="sg-color-item"><div class="sg-color-swatch" style="background:#f39c12"></div><div class="sg-color-meta"><div class="name">Accent</div><div class="hex">#f39c12</div></div></div>
+        <div class="sg-color-item"><div class="sg-color-swatch" style="background:#f4f7f9; border-bottom:1px solid #dde4e8"></div><div class="sg-color-meta"><div class="name">Background</div><div class="hex">#f4f7f9</div></div></div>
+        <div class="sg-color-item"><div class="sg-color-swatch" style="background:#ffffff; border-bottom:1px solid #dde4e8"></div><div class="sg-color-meta"><div class="name">Surface</div><div class="hex">#ffffff</div></div></div>
+      </div>
+    </div>
+    <div class="sg-block">
+      <h3>Status chips</h3>
+      <div class="flex gap-2" style="flex-wrap:wrap">
+        <span class="status-chip status-design">Design</span>
+        <span class="status-chip status-fabrication">Fabrication</span>
+        <span class="status-chip status-installation">Installation</span>
+        <span class="status-chip status-pending">Pending</span>
+        <span class="status-chip status-won">Won</span>
+        <span class="status-chip status-overdue">Overdue</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================================================================
+     MODAL: LEAD
+     ================================================================ -->
+<div class="modal-scrim" id="leadModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <form id="leadForm">
+      <div class="modal-header">
+        <h2 id="leadModalTitle" style="font-size:var(--fs-lg)">Add Lead</h2>
+        <button type="button" class="btn-icon" data-close-modal="leadModalScrim" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="leadId">
+        <div class="modal-form-grid">
+          <div class="field field-full">
+            <label for="leadClient">Client name *</label>
+            <input type="text" id="leadClient" required>
+          </div>
+          <div class="field">
+            <label for="leadContactName">Contact name</label>
+            <input type="text" id="leadContactName">
+          </div>
+          <div class="field">
+            <label for="leadContactPhone">Contact phone</label>
+            <input type="text" id="leadContactPhone">
+          </div>
+          <div class="field">
+            <label for="leadSourceInput">Source</label>
+            <select id="leadSourceInput">
+              <option>Referral</option>
+              <option>Website</option>
+              <option>Trade Show</option>
+              <option>Cold Outreach</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="leadStageInput">Stage</label>
+            <select id="leadStageInput">
+              <option>New</option>
+              <option>Qualifying</option>
+              <option>Site Visit</option>
+              <option>Quoted</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="leadNotes">Notes</label>
+            <textarea id="leadNotes"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-split">
+          <button type="button" class="btn btn-danger" id="leadDeleteBtn" hidden>Delete</button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="leadModalScrim">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Lead</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODAL: CUSTOMER
+     ================================================================ -->
+<div class="modal-scrim" id="customerModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+    <form id="customerForm">
+      <div class="modal-header">
+        <h2 id="customerModalTitle" style="font-size:var(--fs-lg)">Add Customer</h2>
+        <button type="button" class="btn-icon" data-close-modal="customerModalScrim" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="customerId">
+        <div class="modal-form-grid">
+          <div class="field field-full">
+            <label for="customerNameInput">Customer name *</label>
+            <input type="text" id="customerNameInput" required>
+          </div>
+          <div class="field">
+            <label for="customerContactName">Contact name</label>
+            <input type="text" id="customerContactName">
+          </div>
+          <div class="field">
+            <label for="customerContactEmail">Contact email</label>
+            <input type="email" id="customerContactEmail">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-split">
+          <button type="button" class="btn btn-danger" id="customerDeleteBtn" hidden>Delete</button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="customerModalScrim">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Customer</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODAL: PROJECT
+     ================================================================ -->
+<div class="modal-scrim" id="projectModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <form id="projectForm">
+      <div class="modal-header">
+        <h2 id="projectModalTitle" style="font-size:var(--fs-lg)">New Project</h2>
+        <button type="button" class="btn-icon" data-close-modal="projectModalScrim" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="projectId">
+        <div class="modal-form-grid">
+          <div class="field field-full">
+            <label for="projectName">Project name *</label>
+            <input type="text" id="projectName" required>
+          </div>
+          <div class="field field-full">
+            <label for="projectCustomer">Customer *</label>
+            <select id="projectCustomer" required></select>
+          </div>
+          <div class="field">
+            <label for="projectStatusInput">Status</label>
+            <select id="projectStatusInput">
+              <option value="design">Design</option>
+              <option value="fabrication">Fabrication</option>
+              <option value="scheduled">Site survey scheduled</option>
+              <option value="installation">Installation scheduled</option>
+              <option value="complete">Complete</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="projectDueDate">Due date</label>
+            <input type="date" id="projectDueDate">
+          </div>
+          <div class="field">
+            <label for="projectAirflow">Airflow target (CFM)</label>
+            <input type="number" id="projectAirflow" min="0">
+          </div>
+          <div class="field">
+            <label for="projectDuctLength">Duct length (m)</label>
+            <input type="number" id="projectDuctLength" min="0">
+          </div>
+          <div class="field">
+            <label for="projectDiameter">Diameter</label>
+            <input type="text" id="projectDiameter" placeholder="e.g. ø 300–800 mm">
+          </div>
+          <div class="field">
+            <label for="projectFabric">Fabric</label>
+            <input type="text" id="projectFabric" placeholder="e.g. Polyester FR">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-split">
+          <button type="button" class="btn btn-danger" id="projectDeleteBtn" hidden>Delete</button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="projectModalScrim">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Project</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODAL: QUOTE
+     ================================================================ -->
+<div class="modal-scrim" id="quoteModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle" style="max-width:720px">
+    <div class="modal-header">
+      <h2 id="quoteModalTitle" style="font-size:var(--fs-lg)">New Quote</h2>
+      <button type="button" class="btn-icon" id="quoteModalClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="quoteId">
+      <div class="quote-meta-grid">
+        <div class="field">
+          <span>Client</span>
+          <select id="quoteCustomer"><option value="">— Prospect / not yet a customer —</option></select>
+        </div>
+        <div class="field">
+          <span>Client name (if prospect)</span>
+          <input type="text" id="quoteClientFallback" placeholder="e.g. Two Rivers Food Court">
+        </div>
+        <div class="field">
+          <span>Project</span>
+          <select id="quoteProject"><option value="">— None —</option></select>
+        </div>
+        <div class="field">
+          <span>Status</span>
+          <select id="quoteStatusInput" class="quote-status-select">
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="pending">Pending</option>
+            <option value="won">Won</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </div>
+        <div class="field">
+          <span>Issued</span>
+          <input type="date" id="quoteIssuedDate">
+        </div>
+        <div class="field">
+          <span>Due</span>
+          <input type="date" id="quoteDueDate">
+        </div>
+      </div>
+
+      <div class="quote-line-editor-row" style="font-size:var(--fs-xs); color:var(--color-text-muted); font-weight:700; text-transform:uppercase;" aria-hidden="true">
+        <span>Item</span><span>Qty</span><span style="text-align:right">Amount</span><span></span>
+      </div>
+      <div id="quoteLineItems"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="quoteAddLineBtn">+ Add line item</button>
+
+      <div class="quote-totals" style="margin-top:var(--sp-4)">
+        <div class="quote-totals-row"><span>Subtotal</span><span class="num" id="quoteSubtotal">$0.00</span></div>
+        <div class="quote-totals-row"><span>Tax (<span id="quoteTaxRateLabel">5</span>%)</span><span class="num" id="quoteTaxAmount">$0.00</span></div>
+        <div class="quote-totals-row total"><span>Total</span><span class="num" id="quoteTotal">$0.00</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-footer-split">
+        <button type="button" class="btn btn-danger" id="quoteDeleteBtn" hidden>Delete</button>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-ghost" id="quotePrintBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/></svg>
+            Print
+          </button>
+          <button type="button" class="btn btn-primary" id="quoteSaveBtn">Save Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODAL: INVENTORY
+     ================================================================ -->
+<div class="modal-scrim" id="inventoryModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inventoryModalTitle">
+    <form id="inventoryForm">
+      <div class="modal-header">
+        <h2 id="inventoryModalTitle" style="font-size:var(--fs-lg)">Add Inventory</h2>
+        <button type="button" class="btn-icon" data-close-modal="inventoryModalScrim" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="inventoryId">
+        <div class="modal-form-grid">
+          <div class="field field-full">
+            <label for="inventoryName">Item name *</label>
+            <input type="text" id="inventoryName" required>
+          </div>
+          <div class="field field-full">
+            <label for="inventorySub">Description</label>
+            <input type="text" id="inventorySub" placeholder="e.g. Fire-rated">
+          </div>
+          <div class="field">
+            <label for="inventoryMaterial">Material</label>
+            <input type="text" id="inventoryMaterial" placeholder="e.g. Polyester FR">
+          </div>
+          <div class="field">
+            <label for="inventoryDiameter">Diameter range</label>
+            <input type="text" id="inventoryDiameter" placeholder="e.g. ø 200–1000 mm">
+          </div>
+          <div class="field field-full">
+            <label for="inventoryColors">Colors (comma-separated)</label>
+            <input type="text" id="inventoryColors" placeholder="e.g. white, grey, blue">
+          </div>
+          <div class="field">
+            <label for="inventoryStock">Stock quantity</label>
+            <input type="number" id="inventoryStock" min="0">
+          </div>
+          <div class="field">
+            <label for="inventoryUnit">Unit</label>
+            <select id="inventoryUnit">
+              <option value="m">meters (m)</option>
+              <option value="units">units</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inventoryReorderAt">Reorder threshold</label>
+            <input type="number" id="inventoryReorderAt" min="0">
+          </div>
+          <div class="field">
+            <label for="inventoryLeadTime">Lead time</label>
+            <input type="text" id="inventoryLeadTime" placeholder="e.g. 2 weeks">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-split">
+          <button type="button" class="btn btn-danger" id="inventoryDeleteBtn" hidden>Delete</button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="inventoryModalScrim">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Item</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODAL: TEAM
+     ================================================================ -->
+<div class="modal-scrim" id="teamModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <form id="teamForm">
+      <div class="modal-header">
+        <h2 id="teamModalTitle" style="font-size:var(--fs-lg)">Invite Member</h2>
+        <button type="button" class="btn-icon" data-close-modal="teamModalScrim" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="teamId">
+        <div class="modal-form-grid">
+          <div class="field field-full">
+            <label for="teamName">Name *</label>
+            <input type="text" id="teamName" required>
+          </div>
+          <div class="field">
+            <label for="teamRole">Role</label>
+            <input type="text" id="teamRole" placeholder="e.g. Installer">
+          </div>
+          <div class="field">
+            <label for="teamEmail">Email</label>
+            <input type="email" id="teamEmail">
+          </div>
+          <div class="field">
+            <label for="teamAvailability">Availability</label>
+            <select id="teamAvailability">
+              <option value="available">Available</option>
+              <option value="busy">Busy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="teamBusyNote">Busy note</label>
+            <input type="text" id="teamBusyNote" placeholder="e.g. On site until Fri">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-split">
+          <button type="button" class="btn btn-danger" id="teamDeleteBtn" hidden>Delete</button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="teamModalScrim">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Member</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODAL: SCHEDULE
+     ================================================================ -->
+<div class="modal-scrim" id="scheduleModalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+    <form id="scheduleForm">
+      <div class="modal-header">
+        <h2 id="scheduleModalTitle" style="font-size:var(--fs-lg)">Book Site Visit</h2>
+        <button type="button" class="btn-icon" data-close-modal="scheduleModalScrim" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="scheduleId">
+        <div class="modal-form-grid">
+          <div class="field">
+            <label for="scheduleDate">Date *</label>
+            <input type="date" id="scheduleDate" required>
+          </div>
+          <div class="field">
+            <label for="scheduleTime">Time</label>
+            <input type="time" id="scheduleTime">
+          </div>
+          <div class="field">
+            <label for="scheduleType">Type</label>
+            <select id="scheduleType">
+              <option value="visit">Site Visit</option>
+              <option value="install">Install</option>
+              <option value="call">Client Call</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scheduleCustomer">Related customer</label>
+            <select id="scheduleCustomer"><option value="">— None —</option></select>
+          </div>
+          <div class="field field-full">
+            <label for="scheduleTitle">Title</label>
+            <input type="text" id="scheduleTitle" placeholder="e.g. Site Visit">
+          </div>
+          <div class="field field-full">
+            <label for="scheduleDetail">Detail</label>
+            <input type="text" id="scheduleDetail" placeholder="e.g. Measurement survey">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-split">
+          <button type="button" class="btn btn-danger" id="scheduleDeleteBtn" hidden>Delete</button>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="scheduleModalScrim">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Event</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
